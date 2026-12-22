@@ -1,21 +1,22 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Project-specific ProGuard/R8 rules for Gyro (Capacitor shell + WebView app).
+# The Capacitor AAR ships its own consumer rules for plugins/annotations; these
+# cover the WebView JS bridge and the application entry point.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Keep the WebView JavaScript bridge methods reachable from JS at runtime.
+-keepattributes JavascriptInterface
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Keep the Capacitor bridge entry points (launched from the manifest, called from JS).
+-keep class app.gyro.coach.MainActivity { *; }
+-keep class com.getcapacitor.MessageHandler { *; }
+-keep class com.getcapacitor.plugin.CapacitorCookies { *; }
+-keep class com.getcapacitor.plugin.CapacitorHttp { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Preserve annotations and generic signatures read via reflection by Capacitor.
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod, Exceptions
+
+# Keep line numbers for readable crash stack traces (tiny size cost).
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

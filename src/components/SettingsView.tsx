@@ -373,12 +373,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <span aria-hidden="true" className="text-[var(--text-subtle)]">
             ·
           </span>
-          <span>
-            Built with <span className="font-medium text-[var(--text)]">Gemini</span> in Google AI Studio
-          </span>
-          <span aria-hidden="true" className="text-[var(--text-subtle)]">
-            ·
-          </span>
           <span>Exercise animations via ExerciseGymGifsDB</span>
         </div>
 

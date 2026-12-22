@@ -7,7 +7,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath 'com.android.tools.build:gradle:8.13.1'
         classpath 'com.google.gms:google-services:4.4.4'
 
         // NOTE: Do not place your application dependencies here; they belong
@@ -21,6 +21,20 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+    }
+}
+
+// The Capacitor 8 templates target Java 21, but this build environment ships
+// JDK 17. Capacitor's sources are Java 17 compatible, so pin every Android
+// module (app, capacitor-android, cordova plugins) to Java 17.
+subprojects {
+    afterEvaluate { project ->
+        if (project.extensions.findByName('android') != null) {
+            project.android.compileOptions {
+                sourceCompatibility JavaVersion.VERSION_17
+                targetCompatibility JavaVersion.VERSION_17
+            }
+        }
     }
 }
 

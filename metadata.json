@@ -1,8 +1,6 @@
 {
-  "name": "Gyro apk",
+  "name": "Gyro",
   "description": "Plan your training week, follow animated form guidance, and see real progress.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": []
 }

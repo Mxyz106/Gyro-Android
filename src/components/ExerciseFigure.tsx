@@ -274,7 +274,8 @@ export const ExerciseFigure: React.FC<ExerciseFigureProps> = ({
   showControls = false,
   className = '',
 }) => {
-  const gifSrc = exerciseId ? `/assets/exercises/${exerciseId}.gif` : null;
+  // Animated WebP (converted from the original GIFs) is ~70-80% smaller.
+  const gifSrc = exerciseId ? `/assets/exercises/${exerciseId}.webp` : null;
   const [imgError, setImgError] = useState(false);
   const [viewMode, setViewMode] = useState<'gif' | 'guide'>(gifSrc ? 'gif' : 'guide');
   const [phase, setPhase] = useState(0);

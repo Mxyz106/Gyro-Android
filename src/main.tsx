@@ -1,5 +1,4 @@
 import {createRoot} from 'react-dom/client';
-import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
@@ -10,8 +9,11 @@ const isNativeCapacitor =
   Boolean((window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.());
 
 if (!isNativeCapacitor && 'serviceWorker' in navigator) {
-  registerSW({
-    immediate: true,
+  // Lazy-load so the native app never downloads the service-worker runtime.
+  void import('virtual:pwa-register').then(({registerSW}) => {
+    registerSW({
+      immediate: true,
+    });
   });
 }
 
